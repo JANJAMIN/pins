@@ -69,24 +69,25 @@ def texts(r):
         ds=f'Funny retro {q} tee with a bold red heart. A quirky conversation starter for work, parties and everyday wear – and a fun Christmas or birthday gift for everyone who loves {w.lower()}.'
         kw=f'{w.lower()} shirt, funny graphic tee, quirky gift, retro i love shirt, christmas gift idea'
     return t[:100],ds[:500],kw
-# Mischen: Kategorien abwechselnd
-groups={k:list(g.itertuples()) for k,g in d.groupby('cat')}
-order=[]
-while any(groups.values()):
-    for k in sorted(groups,key=lambda k:-len(groups[k])):
-        if groups[k]: order.append(groups[k].pop(0))
-N=int(sys.argv[1]) if len(sys.argv)>1 else 98
-order=order[:N]
-slots=['13:00','16:00','19:00','22:00','00:30','02:00','03:30']
-start=dt.date(2026,10,31); rows=[]
-for i,r in enumerate(order):
-    day=start+dt.timedelta(days=i//7); hh=slots[i%7]
-    if hh<'05': day=day+dt.timedelta(days=1)
-    slug=re.sub(r'[^a-z0-9]+','-',r.art.lower().replace('&','n').replace('ä','ae').replace('ö','oe').replace('ü','ue')).strip('-')
-    pin.make(r.art,'w1' if i%2 else 'w2',f'{OUT}/img/{slug}.jpg')
-    t,ds,kw=texts(r)
-    rows.append([t,BASE+slug+'.jpg',BOARD[r.cat],'',ds,'https://www.amazon.com/dp/'+r.Asin,f'{day}T{hh}:00',kw])
-with open(f'{OUT}/batch_2026-10-31.csv','w',newline='',encoding='utf-8') as f:
-    w=csv.writer(f); w.writerow(['Title','Media URL','Pinterest board','Thumbnail','Description','Link','Publish date','Keywords']); w.writerows(rows)
-print(len(rows), rows[0][6], rows[-1][6]); print(pd.Series([r[2] for r in rows]).value_counts().to_dict())
-print('Rest übrig:',len(d)-len(rows))
+if __name__=='__main__':
+    # Mischen: Kategorien abwechselnd
+    groups={k:list(g.itertuples()) for k,g in d.groupby('cat')}
+    order=[]
+    while any(groups.values()):
+        for k in sorted(groups,key=lambda k:-len(groups[k])):
+            if groups[k]: order.append(groups[k].pop(0))
+    N=int(sys.argv[1]) if len(sys.argv)>1 else 98
+    order=order[:N]
+    slots=['13:00','16:00','19:00','22:00','00:30','02:00','03:30']
+    start=dt.date(2026,10,31); rows=[]
+    for i,r in enumerate(order):
+        day=start+dt.timedelta(days=i//7); hh=slots[i%7]
+        if hh<'05': day=day+dt.timedelta(days=1)
+        slug=re.sub(r'[^a-z0-9]+','-',r.art.lower().replace('&','n').replace('ä','ae').replace('ö','oe').replace('ü','ue')).strip('-')
+        pin.make(r.art,'w1' if i%2 else 'w2',f'{OUT}/img/{slug}.jpg')
+        t,ds,kw=texts(r)
+        rows.append([t,BASE+slug+'.jpg',BOARD[r.cat],'',ds,'https://www.amazon.com/dp/'+r.Asin,f'{day}T{hh}:00',kw])
+    with open(f'{OUT}/batch_2026-10-31.csv','w',newline='',encoding='utf-8') as f:
+        w=csv.writer(f); w.writerow(['Title','Media URL','Pinterest board','Thumbnail','Description','Link','Publish date','Keywords']); w.writerows(rows)
+    print(len(rows), rows[0][6], rows[-1][6]); print(pd.Series([r[2] for r in rows]).value_counts().to_dict())
+    print('Rest übrig:',len(d)-len(rows))

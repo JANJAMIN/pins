@@ -16,3 +16,14 @@ def make(art,mock,out):
     mask=Image.new('L',base.size,0); mask.paste(d.split()[3].point(lambda v:int(v*0.96)),(x,y))
     base.paste(mult,(0,0),mask); base.save(out,quality=90); return out
 if __name__=='__main__': make(sys.argv[1],sys.argv[2],sys.argv[3])
+
+from PIL import ImageDraw, ImageFont
+def make_variant(art,mock,out,line1,line2):
+    """Wie make(), plus cremefarbenes Label oben (frischer Pin für Gewinner)."""
+    make(art,mock,out)
+    im=Image.open(out); g=ImageDraw.Draw(im)
+    f1=ImageFont.truetype('/home/claude/pinwork/Caprasimo.ttf',58); f2=ImageFont.truetype('/home/claude/pinwork/Caprasimo.ttf',36)
+    w=max(g.textlength(line1,font=f1),g.textlength(line2,font=f2))+90
+    x0=(1000-w)/2; g.rounded_rectangle([x0,40,x0+w,190],radius=34,fill=(244,239,230))
+    g.text((500,100),line1,font=f1,fill=(191,55,54),anchor='mm'); g.text((500,156),line2,font=f2,fill=(30,30,30),anchor='mm')
+    im.save(out,quality=90)

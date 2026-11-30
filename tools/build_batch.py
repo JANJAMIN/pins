@@ -1,6 +1,6 @@
 import pandas as pd,re,csv,sys,datetime as dt,itertools
 sys.path.insert(0,'/home/claude/pinwork'); import pin
-SRC='/mnt/user-data/attachments/37afa124-b3e7-54a9-b639-810e8e9668df/38c7dfde-productor-export.csv'
+SRC='/mnt/user-data/uploads/efaa4ee0-productor-export.csv'
 OUT='/home/claude/pins'; BASE='https://janjamin.github.io/pins/img/'
 d=pd.read_csv(SRC); d=d[(d.Marketplace=='US')&d.Title.str.match(r'(?i)^i love')&(d.Color1!='black')]
 d=d.sort_values(['Sold (All time)','ProductType'],ascending=[False,True])

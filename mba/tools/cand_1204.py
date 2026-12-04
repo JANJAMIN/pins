@@ -1,0 +1,18 @@
+import json, re, sys
+sys.path.insert(0,'/tmp/kt/kit'); import lean_kit as K
+wdb=[l.split(' | ') for l in open('/tmp/kt/wdb.txt').read().splitlines()]
+have={K.norm(re.sub(r'^i love (my )?','',x.lower())).rstrip('s') for r in wdb for x in r}
+C={
+'Pets':'Whippets,Vizslas,Weimaraners,Basenjis,Shiba Inus,Akitas,Samoyeds,Malamutes,Newfoundlands,Bernese Mountain Dogs,Great Pyrenees,Leonbergers,Bichons,Havanese,Maltese,Shih Tzus,Lhasa Apsos,Pekingese,Boston Terriers,Basset Hounds,Bloodhounds,Italian Greyhounds,Salukis,Borzois,Afghan Hounds,Rhodesian Ridgebacks,Dobermans,Rottweilers,Mastiffs,Great Danes,Cane Corsos,Staffies,Bull Terriers,Westies,Scotties,Cairn Terriers,Jack Russells,Rat Terriers,Schnauzers,Labradoodles,Goldendoodles,Bernedoodles,Cockapoos,Shelties,Blue Heelers,Kelpies,Maine Coons,Ragdolls,Bengal Cats,Sphynx Cats,Siamese Cats,Persian Cats,Scottish Folds,British Shorthairs,Russian Blues,Tabby Cats,Calico Cats,Tuxedo Cats,Orange Cats,Senior Dogs,Rescue Dogs,Foster Kittens,Guinea Pigs,Chinchillas,Ferrets,Budgies,Cockatiels,Lovebirds,Rabbits,Hamsters',
+'Explore':'Pottery,Knitting,Crochet,Quilting,Embroidery,Cross Stitch,Calligraphy,Watercolor,Beekeeping,Fly Fishing,Kayaking,Canoeing,Paddleboarding,Bouldering,Geocaching,Metal Detecting,Fossil Hunting,Rockhounding,Archery,Fencing,Curling,Ice Skating,Snowshoeing,Cross Country Skiing,Sledding,Backpacking,Jigsaw Puzzles,Board Games,Crossword Puzzles,Sudoku,Hummingbirds,Owls,Foxes,Otters,Red Pandas,Sloths,Hedgehogs,Capybaras,Axolotls,Manatees,Sea Turtles,Octopuses,Narwhals,Puffins,Flamingos,Peacocks,Llamas,Alpacas,Goats,Highland Cows,Donkeys,Ducks,Chickens,Snow Days,Lighthouses,Waterfalls,Northern Lights,Thunderstorms,Rainy Days,Autumn Leaves,Woodworking,Blacksmithing,Leathercraft,Soap Making,Bread Baking,Cake Decorating,Scrapbooking,Origami,Model Trains,Ham Radio,Astronomy,Meteorology,Genealogy',
+'Food':'Mac And Cheese,Grilled Cheese,Pancakes,Waffles,Bagels,Croissants,Dumplings,Ramen,Pho,Sushi,Tacos,Burritos,Nachos,Quesadillas,Enchiladas,Tamales,Empanadas,Pierogi,Lasagna,Gnocchi,Risotto,Paella,Falafel,Hummus,Kimchi,Bibimbap,Curry,Biryani,Samosas,Naan,Pretzels,Popcorn,Donuts,Cinnamon Rolls,Cheesecake,Brownies,Cupcakes,Macarons,Tiramisu,Cannoli,Churros,Baklava,Mochi,Gingerbread,Meatballs,Chili,Clam Chowder,Lobster Rolls,Crawfish,Oysters,Brisket,Pulled Pork,Fried Pickles,Corn Dogs,Funnel Cake,Biscuits And Gravy,Shrimp And Grits,Gumbo',
+'Damen':'Pickleball,Aqua Aerobics,Choir,Ukulele,Knitting Club,Quilting Club,Barre Class,Hot Yoga,Aerial Yoga,Belly Dance,Tap Dance,Swing Dance,Ballroom Dance,Figure Skating,Horseback Riding,Dressage,Synchronized Swimming,Cheerleading,Pole Fitness,Roller Skating,Journaling,Bullet Journals,Tea Parties,Afternoon Tea,Thrifting,Flower Arranging,Candle Making,Houseplants,Succulents,Orchids,Roses,Sunflowers,Tulips,Lavender',
+'Music':'Violins,Cellos,Harps,Flutes,Clarinets,Saxophones,Trombones,Tubas,French Horns,Banjos,Mandolins,Accordions,Harmonicas,Bagpipes,Drums,Bass Guitar,Vinyl Records,Cassette Tapes,Synthesizers,Marching Band,Barbershop Quartets,Bluegrass,Jazz,Opera,Musicals,Karaoke',
+'Drinks':'Hot Cocoa,Chai,Kombucha,Cold Brew,Espresso,Cappuccino,Lemonade,Iced Tea,Sweet Tea,Cider,Mulled Wine,Sangria,Margaritas,Mojitos,Mimosas,Eggnog',
+'Fitness':'Kettlebells,Rowing,Swimming,Triathlons,Marathons,Burpees,Pull Ups,Push Ups,Planks,Stretching,Jump Rope,Boxing,Kickboxing,Judo,Karate,Taekwondo,Wrestling'}
+out={}
+for cl,s in C.items():
+    ws=[w.strip() for w in s.split(',')]
+    out[cl]=[w for w in ws if K.norm(w.lower()).rstrip('s') not in have]
+    print(cl,len(ws),'neu',len(out[cl]),out[cl])
+json.dump(out,open('/tmp/kt/il/cand.json','w'))

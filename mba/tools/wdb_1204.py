@@ -1,6 +1,6 @@
 # python3 wdb_1204.py <start_nr> <batch8> <kind> <file>  -> JSON rows fuer Wort_Datenbank
 import json, sys
-n=int(sys.argv[1]); b=sys.argv[2]; kind=sys.argv[3]; R=json.load(open(sys.argv[4])); D='2026-12-04'; out=[]
+n=int(sys.argv[1]); b=sys.argv[2]; kind=sys.argv[3]; R=json.load(open(sys.argv[4])); D=sys.argv[5] if len(sys.argv)>5 else '2026-12-04'; out=[]
 for r in R:
     if kind=='il': row=[r['shirt_text'],r['kernwort'],'ilove','I Love EN',r['cluster']]
     elif kind=='gem': row=[r['id'],r['id'].split()[1],'gem','Gemini','alle 6']

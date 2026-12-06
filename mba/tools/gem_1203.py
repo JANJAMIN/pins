@@ -17,12 +17,12 @@ def cut(fn, minsize=400):
     rgba=Image.fromarray(np.dstack([a.astype(np.uint8),np.asarray(al)]),'RGBA').crop((x0,y0,x1+1,y1+1))
     return rgba
 def sticker(m, r=22):
-    al=np.asarray(m.split()[3])>40
-    d=ndimage.binary_dilation(al,iterations=r); d=ndimage.binary_fill_holes(d)
-    bg=Image.new('RGBA',(m.width+0,m.height),(0,0,0,0))
-    pad=r+4; c=Image.new('RGBA',(m.width+2*pad,m.height+2*pad),(0,0,0,0))
-    dd=np.zeros((c.height,c.width),bool); dd[pad:pad+m.height,pad:pad+m.width]=d
-    dd=ndimage.binary_dilation(dd,iterations=0) if False else dd
+    # Fix 06.12.: erst Flaeche um r+4 px vergroessern, DANN Rand aufziehen (vorher am Bildrand abgeschnitten)
+    pad=r+4; al=np.asarray(m.split()[3])>40
+    dd=np.zeros((m.height+2*pad,m.width+2*pad),bool); dd[pad:pad+m.height,pad:pad+m.width]=al
+    dd=ndimage.binary_fill_holes(ndimage.binary_dilation(dd,iterations=r))
+    assert not (dd[0].any() or dd[-1].any() or dd[:,0].any() or dd[:,-1].any()), 'Sticker-Rand beruehrt Bildkante'
+    c=Image.new('RGBA',(m.width+2*pad,m.height+2*pad),(0,0,0,0))
     st=Image.fromarray(np.where(dd,255,0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
     c.paste(Image.new('RGBA',c.size,CREAM+(255,)),(0,0),st); c.alpha_composite(m,(pad,pad)); return c
 def distress(img, amt=0.13):

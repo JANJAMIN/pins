@@ -5,7 +5,7 @@ MOCK={'plain':(M+'10.png',0.5,0.215,0.25,0.5,(236,236,236)),'xmas':(M+'Christmas
 CAP='/home/claude/pinwork/Caprasimo.ttf'
 def make(art,mock,out,line1,line2):
     p,cx,top,wf,ccx,bg=MOCK[mock]; im=Image.open(p).convert('RGB'); W,H=im.size
-    s=wf*W/art.width; a=art.resize((round(art.width*s),round(art.height*s)),Image.LANCZOS)
+    s=min(wf*W/art.width,0.36*H/art.height); a=art.resize((round(art.width*s),round(art.height*s)),Image.LANCZOS)
     x,y=int(cx*W-a.width/2),int(top*H)
     lay=im.copy(); lay.paste(a,(x,y),a)
     # leichte Stoffstruktur: Screen-Blend mit Original-Helligkeit

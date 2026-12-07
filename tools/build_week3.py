@@ -87,6 +87,12 @@ for i,it in enumerate(order):
     elif r.lum>120: PD.make(art,'plain',f'{OUT}/img/{sl}.jpg',*it['lab'])
     else: pin.make_art(art,'w1' if i%2 else 'w2',f'{OUT}/img/{sl}.jpg')
     rows.append([it['title'],BASE+sl+'.jpg',it['board'],'',it['desc'],'https://www.amazon.com/dp/'+r.asin,f'{day}T{hh}:00',it['kw']])
+seen={}
+for r in rows:
+    k=r[0].lower()
+    if k in seen:
+        seen[k]+=1; r[0]=(r[0].split(' – ')[0]+f' – Design {seen[k]}')[:100]
+    else: seen[k]=1
 fn=f'{OUT}/batch_{start}.csv'
 with open(fn,'w',newline='',encoding='utf-8') as f:
     w=csv.writer(f); w.writerow(['Title','Media URL','Pinterest board','Thumbnail','Description','Link','Publish date','Keywords']); w.writerows(rows)

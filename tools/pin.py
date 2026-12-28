@@ -42,7 +42,7 @@ def make_art(d,mock,out,maxh=470):
 
 FUR={'Bee':(245,205,60),'Ladybug':(200,40,40),'Pig':(240,170,180),'Penguin':(40,40,45),'Camel':(200,160,110),'Dragon':(70,140,80),'Bear':(120,85,60),
      'Bunny':(235,235,235),'Cat':(150,150,150),'Cow':(240,240,240),'Dino':(90,160,90),'Dog':(160,115,75),'Fox':(225,120,50),'Frog':(110,170,80),
-     'Mouse':(165,165,170),'Owl':(140,105,75),'Panda':(240,240,240),'Shark':(120,135,150),'Tiger':(235,140,50),'Unicorn':(245,240,250),'Alien':(140,200,110)}
+     'Mouse':(165,165,170),'Owl':(140,105,75),'Panda':(240,240,240),'Shark':(120,135,150),'Tiger':(235,140,50),'Unicorn':(245,240,250),'Alien':(140,200,110),'Devil':(190,35,35),'Mermaid':(40,150,150),'Monster':(120,80,170),'Vampire':(30,30,35)}
 def make_tinted(d,mock,out,color,maxh=520):
     """Weißes Mockup auf Shirtfarbe einfärben (für Kostüm-Designs, Shirtfarbe = Fell), dann Grafik drauf."""
     path,(cx,top,w)=MOCK[mock]
